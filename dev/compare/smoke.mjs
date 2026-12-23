@@ -1,0 +1,27 @@
+// Wheelspin smoke and dust on the verge, for looking at the particles: node smoke.mjs <prefix> [url]
+import { chromium } from 'playwright-core';
+const out = process.argv[2];
+const url = process.argv[3] || 'http://localhost:8137/?quality=high&clean&autostart';
+const browser = await chromium.connectOverCDP(process.env.CDP || 'http://127.0.0.1:9333');
+const context = await browser.newContext({ viewport: { width: Number(process.env.W || 1600), height: Number(process.env.H || 900) } });
+const page = await context.newPage();
+page.on('pageerror', (e) => console.log('[pageerror]', String(e).slice(0, 300)));
+page.on('console', (m) => { if (m.type() === 'error') console.log('[error]', m.text().slice(0, 300)); });
+await page.goto(url);
+await page.waitForFunction(() => window.__ready, null, { timeout: 120000 });
+await page.waitForTimeout(1500);
+await page.evaluate(() => { window.game.vehicle.assists = false; });
+await page.keyboard.down('KeyW');
+await page.waitForTimeout(1800);
+await page.screenshot({ path: out + 'a.png' });
+await page.waitForTimeout(1500);
+await page.screenshot({ path: out + 'b.png' });
+await page.keyboard.down('KeyD');
+await page.waitForTimeout(2600);
+await page.keyboard.up('KeyD');
+await page.screenshot({ path: out + 'c.png' });
+await page.waitForTimeout(1500);
+await page.screenshot({ path: out + 'd.png' });
+await page.keyboard.up('KeyW');
+await context.close();
+process.exit(0);

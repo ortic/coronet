@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Road wear texture</title>
+<style>html,body{margin:0;background:#222}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+// Development view of the road's damage texture (src/world/roadwear.js): the road lies along x,
+// its left edge at the top. ?scale=1 &zoom=1 &from=0 (metres along the repeat)
+import { makeWearTexture, WEAR } from '../src/world/roadwear.js';
+const q = new URLSearchParams(location.search);
+const t0 = performance.now();
+const tex = makeWearTexture({ scale: Number(q.get('scale')) || 1 });
+const ms = performance.now() - t0;
+const { data, width: W, height: H } = tex.image;
+const zoom = Number(q.get('zoom')) || 1;
+const from = Math.round(((Number(q.get('from')) || 0) / WEAR.length) * H);
+const c = document.getElementById('c');
+c.width = Math.min(innerWidth, (H - from) * zoom);
+c.height = W * zoom;
+const ctx = c.getContext('2d');
+const img = ctx.createImageData(c.width, c.height);
+const ppm = W / WEAR.width;
+for (let y = 0; y < c.height; y++) {
+  for (let x = 0; x < c.width; x++) {
+    const tx = W - 1 - Math.floor(y / zoom); // left edge of the road at the top
+    const ty = from + Math.floor(x / zoom);
+    const o = (tx + ty * W) * 4;
+    let v = 150;
+    const inPatch = data[o + 2] / 255;
+    if (inPatch > 0.5) v = 110;
+    if (Math.abs(inPatch - 0.5) * 2 * WEAR.patch < 0.012) v = 60;
+    let r = v, g = v, b = v;
+    if ((data[o + 3] / 255) * WEAR.net < 0.006) r = g = b = 70;
+    if ((data[o] / 255) * WEAR.crack < 0.008) r = g = b = 15;
+    if ((data[o + 1] / 255) * WEAR.seal < 0.022) { r = 20; g = 30; b = 90; }
+    // edge lines and lane centre for orientation
+    const d = (tx + 0.5) / ppm - WEAR.width / 2;
+    if (Math.abs(Math.abs(d) - 2.92) < 0.06) { r = Math.min(255, r + 70); g = Math.min(255, g + 70); b = Math.min(255, b + 60); }
+    if (Math.abs(d) > 3.2) { r *= 0.6; g *= 0.5; b *= 0.4; }
+    const p = (x + y * c.width) * 4;
+    img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = 255;
+  }
+}
+ctx.putImageData(img, 0, 0);
+console.log(`wear texture ${W}x${H} in ${ms.toFixed(0)} ms`);
+window.__ready = true;
+</script>
+</body>
+</html>

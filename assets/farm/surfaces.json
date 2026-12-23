@@ -1,0 +1,75 @@
+{
+ "licence": "CC0, polyhaven.com",
+ "layers": [
+  {
+   "name": "timber",
+   "source": "weathered_plank_siding",
+   "metres": 1.57
+  },
+  {
+   "name": "darkboards",
+   "source": "weathered_planks",
+   "metres": 2.0
+  },
+  {
+   "name": "boards",
+   "source": "brown_planks_03",
+   "metres": 1.0
+  },
+  {
+   "name": "plank",
+   "source": "brown_planks_09",
+   "metres": 1.0
+  },
+  {
+   "name": "tiles",
+   "source": "clay_roof_tiles_03",
+   "metres": 2.6
+  },
+  {
+   "name": "plaster",
+   "source": "painted_plaster_wall",
+   "metres": 2.0
+  },
+  {
+   "name": "stone",
+   "source": "medieval_blocks_03",
+   "metres": 2.0
+  },
+  {
+   "name": "rubble",
+   "source": "rustic_stone_wall",
+   "metres": 1.52
+  },
+  {
+   "name": "cobble",
+   "source": "cobblestone_floor_13",
+   "metres": 2.0
+  },
+  {
+   "name": "concrete",
+   "source": "concrete_floor_02",
+   "metres": 2.0
+  },
+  {
+   "name": "eternit",
+   "source": "asbestos_sheet_02",
+   "metres": 1.8
+  },
+  {
+   "name": "straw",
+   "source": "reed_roof_04",
+   "metres": 2.5
+  },
+  {
+   "name": "bark",
+   "source": "bark_brown_02",
+   "metres": 1.0
+  },
+  {
+   "name": "mud",
+   "source": "brown_mud_03",
+   "metres": 1.3
+  }
+ ]
+}

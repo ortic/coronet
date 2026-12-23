@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sunday Drive — 1967 Coronet R/T</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Sunday Drive is a 3D driving game played in the browser. You drive a pale yellow 1967 Coronet R/T muscle car with a 440 V8 around a six-kilometre country road through Swiss farmland, past an old timber farmhouse, fields and forest, with lap times, several camera views, engine sound and keyboard, gamepad or touch controls. A realistic car simulator, racing or free-roam driving game.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="description" content="Drive a 1967 Coronet R/T 440 Magnum through Swiss farmland: a 6 km country road, an old farmhouse, fields and forest.">
+<style>
+  :root { --cream: #efe7d2; --ink: #0c0d0e; --orange: #ff5a1e; --ui: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0c0d; color: var(--cream); font-family: var(--ui); overflow: hidden; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+  .layer { position: fixed; inset: 0; pointer-events: none; }
+  .layer > * { pointer-events: auto; }
+  [hidden] { display: none !important; }
+
+  /* loading */
+  #loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: radial-gradient(ellipse at 50% 40%, #23262a 0%, #0b0c0d 70%); transition: opacity 0.9s ease; }
+  #loading.done { opacity: 0; }
+  #loading h1 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(34px, 6vw, 64px); margin: 0; letter-spacing: 0.01em; text-wrap: balance; text-align: center; }
+  #loading p { margin: 0; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; }
+  #bar { width: min(360px, 70vw); height: 3px; background: rgba(239,231,210,0.16); border-radius: 2px; overflow: hidden; }
+  #bar i { display: block; height: 100%; width: 0%; background: var(--orange); transition: width 0.25s ease; }
+  #step { font-size: 13px; opacity: 0.6; min-height: 1.2em; letter-spacing: 0.04em; }
+  #fail { max-width: 520px; padding: 0 24px; text-align: center; font-size: 15px; line-height: 1.5; color: #ffb59a; }
+
+  /* title */
+  #title { display: flex; flex-direction: column; justify-content: space-between; padding: max(clamp(18px, 4vw, 48px), env(safe-area-inset-top)) max(clamp(18px, 4vw, 48px), env(safe-area-inset-right)) max(clamp(18px, 4vw, 48px), env(safe-area-inset-bottom)) max(clamp(18px, 4vw, 48px), env(safe-area-inset-left)); background: radial-gradient(ellipse 62% 46% at 8% 6%, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0) 72%), linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.5) 100%); transition: opacity 0.7s ease; }
+  #title.leaving { opacity: 0; pointer-events: none; }
+  #title.leaving * { pointer-events: none; }
+  #title header h1 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: clamp(40px, 7.5vw, 92px); line-height: 0.95; margin: 0; text-shadow: 0 2px 24px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.4); text-wrap: balance; }
+  #title header p { margin: 12px 0 0 4px; font-size: clamp(11px, 1.3vw, 14px); letter-spacing: 0.26em; text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,0.8), 0 0 3px rgba(0,0,0,0.6); }
+  #title footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .start { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+  .primary { background: var(--orange); color: #160800; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 15px; padding: 16px 30px; border-radius: 3px; box-shadow: 0 6px 24px rgba(0,0,0,0.45); transition: transform 0.12s ease, filter 0.12s ease; }
+  .primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .primary:active { transform: translateY(1px); }
+  .primary:focus-visible, .ghost:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .keys { font-size: 12.5px; line-height: 1.9; opacity: 0.92; text-shadow: 0 1px 6px rgba(0,0,0,0.9); max-width: 560px; }
+  .keys b { display: inline-block; min-width: 1.7em; padding: 0 6px; margin-right: 4px; border: 1px solid rgba(239,231,210,0.55); border-radius: 3px; font-weight: 600; text-align: center; line-height: 1.5; background: rgba(0,0,0,0.35); }
+  .keys span { margin-right: 14px; white-space: nowrap; }
+  .keys .for-touch, body.touch .keys span:not(.for-touch) { display: none; } /* on a touch screen the keys are of no use: one line on the pads instead */
+  body.touch .keys .for-touch { display: inline; white-space: normal; }
+
+  body.clean #title, body.clean #hud, body.clean #pause, body.clean #loading { display: none !important; }
+  /* settings */
+  .settings { display: grid; grid-template-columns: auto auto; gap: 8px 14px; align-items: center; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(8,9,10,0.62); padding: 14px 16px; border-radius: 4px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .settings label { opacity: 0.75; }
+  select, .seg button { font: inherit; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream); background: rgba(239,231,210,0.1); border: 1px solid rgba(239,231,210,0.25); border-radius: 3px; padding: 6px 10px; }
+  select option { color: #111; }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; margin-left: -1px; }
+  .seg button:first-child { border-radius: 3px 0 0 3px; margin-left: 0; }
+  .seg button:last-child { border-radius: 0 3px 3px 0; }
+  .seg button.on { background: var(--cream); color: var(--ink); border-color: var(--cream); font-weight: 700; }
+  input[type=range] { width: 120px; accent-color: var(--orange); }
+
+  /* driving */
+  #hud { transition: opacity 0.6s ease; }
+  #hud.off { opacity: 0; }
+  #laps { position: absolute; left: max(18px, env(safe-area-inset-left)); top: max(16px, env(safe-area-inset-top)); font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgba(0,0,0,0.85); }
+  #lap-no { font-size: 12px; letter-spacing: 0.24em; opacity: 0.85; }
+  #lap-time { font-size: clamp(30px, 4.4vw, 46px); font-weight: 300; line-height: 1.05; letter-spacing: 0.01em; }
+  #laps dl { display: grid; grid-template-columns: auto auto; gap: 2px 10px; margin: 6px 0 0; font-size: 13px; justify-content: start; }
+  #laps dt { opacity: 0.65; letter-spacing: 0.16em; font-size: 11px; align-self: center; }
+  #laps dd { margin: 0; }
+  #map { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); width: clamp(110px, 15vw, 170px); height: clamp(110px, 15vw, 170px); filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)); }
+  #gauges { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: clamp(250px, 30vw, 400px); aspect-ratio: 400 / 215; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.55)); transition: opacity 0.35s ease; }
+  #gauges.away { opacity: 0; }
+  #gear-label { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0; transition: opacity 0.35s ease; text-shadow: 0 1px 5px rgba(0,0,0,0.9); }
+  #gear-label.show { opacity: 0.7; }
+  #cam-label { position: absolute; left: max(18px, env(safe-area-inset-left)); bottom: max(14px, env(safe-area-inset-bottom)); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; text-shadow: 0 1px 5px rgba(0,0,0,0.9); }
+  #toast { position: absolute; left: 50%; top: 17%; transform: translate(-50%, -8px); padding: 10px 20px; background: rgba(8,9,10,0.72); border-radius: 3px; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; white-space: nowrap; pointer-events: none; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+  #buttons { position: absolute; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translateX(-50%); display: flex; gap: 8px; }
+  .ghost { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; padding: 8px 12px; border: 1px solid rgba(239,231,210,0.35); border-radius: 3px; background: rgba(8,9,10,0.45); }
+  .ghost:hover { background: rgba(239,231,210,0.16); }
+
+  /* touch */
+  #touch { display: none; }
+  body.touch #touch { display: block; }
+  /* the pedals take the corners, so the instruments move up: above the pedals on the right,
+     or in the middle above both pads on an upright screen */
+  body.touch #gauges { width: clamp(176px, 22vw, 300px); bottom: calc(max(18px, env(safe-area-inset-bottom)) + min(clamp(96px, 20vw, 140px), 30vh) + 10px); }
+  body.touch #map { width: clamp(104px, 13vw, 170px); height: clamp(104px, 13vw, 170px); }
+  body.touch #cam-label { display: none; }
+  body.touch #gear-label { bottom: calc(max(18px, env(safe-area-inset-bottom)) + min(clamp(96px, 20vw, 140px), 30vh) + 14px); }
+  body.touch #buttons .ghost { padding: 11px 13px; }
+  @media (orientation: portrait) { body.touch #gauges, body.touch #gear-label { right: auto; left: 50%; transform: translateX(-50%); bottom: calc(max(18px, env(safe-area-inset-bottom)) + clamp(96px, 20vw, 140px) + 16px); } }
+  @media (max-width: 700px) { #buttons { top: calc(max(12px, env(safe-area-inset-top)) + clamp(110px, 15vw, 170px) + 12px); gap: 6px; } #buttons .ghost { letter-spacing: 0.1em; } }
+  .pad { position: absolute; bottom: max(18px, env(safe-area-inset-bottom)); display: flex; gap: 14px; align-items: flex-end; }
+  .pad.l { left: max(18px, env(safe-area-inset-left)); }
+  .pad.r { right: max(18px, env(safe-area-inset-right)); }
+  .pad button { width: clamp(64px, 13vw, 96px); height: clamp(64px, 13vw, 96px); border-radius: 50%; border: 2px solid rgba(239,231,210,0.55); background: rgba(8,9,10,0.4); font-size: 26px; touch-action: none; }
+  .pad button.tall { border-radius: 14px; height: min(clamp(96px, 20vw, 140px), 30vh); font-size: 12px; letter-spacing: 0.14em; }
+  .pad button.small { width: 54px; height: 54px; font-size: 11px; letter-spacing: 0.08em; }
+  .pad button.on { background: rgba(255,90,30,0.55); border-color: var(--cream); }
+
+  /* pause */
+  /* the card stands to one side: paused, the car can still be looked at from all round */
+  #pause { display: flex; align-items: center; justify-content: flex-start; padding: 0 max(4vw, env(safe-area-inset-left)); background: linear-gradient(90deg, rgba(5,6,7,0.62), rgba(5,6,7,0.12) 62%, rgba(5,6,7,0)); pointer-events: none; }
+  #pause .card { pointer-events: auto; }
+  @media (max-width: 760px) { #pause { justify-content: center; background: rgba(5,6,7,0.5); } }
+  #pause .card { display: flex; flex-direction: column; gap: 16px; align-items: stretch; padding: 28px 30px; background: rgba(12,13,14,0.86); border-radius: 6px; max-width: min(92vw, 470px); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  #pause h2 { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 34px; margin: 0 0 2px; }
+  #pause .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  #pause .row .primary { flex: 1; text-align: center; padding: 13px 18px; font-size: 13px; }
+  #pause .row .ghost { flex: 1; padding: 13px 14px; }
+  #pause .hint { font-size: 12px; opacity: 0.6; letter-spacing: 0.04em; }
+  @media (max-width: 720px) { .keys { display: none; } #title footer { flex-direction: column; align-items: flex-start; } }
+  /* a phone held sideways: the hint keeps to its side, so that the settings stay beside it and inside the picture */
+  @media (max-height: 480px) and (min-width: 721px) { .keys { max-width: 40vw; line-height: 1.5; } #title footer { flex-wrap: nowrap; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The game view"></canvas>
+
+<div id="hud" class="layer off" hidden>
+  <div id="laps" aria-live="off">
+    <div id="lap-no">READY</div>
+    <div id="lap-time">0:00.0</div>
+    <dl><dt>LAST</dt><dd id="lap-last">–</dd><dt>BEST</dt><dd id="lap-best">–</dd></dl>
+  </div>
+  <div id="buttons">
+    <button class="ghost" data-tap="camera" title="Change the view (C)">View</button>
+    <button class="ghost" data-tap="reset" title="Back onto the road (R)">Reset</button>
+    <button class="ghost" data-tap="pause" title="Pause (Esc)">Pause</button>
+    <button class="ghost" id="full" title="Fill the screen">Fullscreen</button>
+  </div>
+  <canvas id="map" aria-hidden="true"></canvas>
+  <canvas id="gauges" aria-hidden="true"></canvas>
+  <div id="cam-label"></div>
+  <div id="gear-label"></div>
+  <div id="toast" role="status"></div>
+  <div id="touch">
+    <div class="pad l">
+      <button data-hold="left" aria-label="Steer left">◀</button>
+      <button data-hold="right" aria-label="Steer right">▶</button>
+    </div>
+    <div class="pad r">
+      <button class="small" data-hold="handbrake" aria-label="Handbrake">HB</button>
+      <button class="tall" data-hold="brake" aria-label="Brake">BRAKE</button>
+      <button class="tall" data-hold="throttle" aria-label="Accelerate">GAS</button>
+    </div>
+  </div>
+</div>
+
+<div id="title" class="layer" hidden>
+  <header>
+    <h1>Sunday Drive</h1>
+    <p>1967 Coronet R/T · 440 Magnum · 6.2 km of country road</p>
+  </header>
+  <footer>
+    <div class="start">
+      <button id="start" class="primary">Start the engine</button>
+      <div class="keys">
+        <span><b>W</b><b>A</b><b>S</b><b>D</b> or arrows — drive</span>
+        <span><b>Space</b> handbrake</span>
+        <span><b>C</b> view</span>
+        <span><b>R</b> back on the road</span>
+        <span><b>L</b> lights</span>
+        <span><b>H</b> horn</span>
+        <span><b>Esc</b> pause</span>
+        <span>Gamepad and touch work too</span>
+        <span class="for-touch">Steer with the two arrows, gas and brake on the right · drag the picture to look around</span>
+      </div>
+    </div>
+    <div id="settings" class="settings">
+      <label for="quality">Picture</label>
+      <select id="quality">
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+        <option value="ultra">Ultra</option>
+      </select>
+      <label for="sky">Sky</label>
+      <select id="sky">
+        <option value="fair">Fair</option>
+        <option value="veiled">Veiled</option>
+        <option value="clouded">Clouded</option>
+        <option value="evening">Evening</option>
+      </select>
+      <label>Speed</label>
+      <div class="seg" id="units"><button data-v="metric">km/h</button><button data-v="imperial">mph</button></div>
+      <label>Driving aids</label>
+      <div class="seg" id="assists"><button data-v="on">On</button><button data-v="off">Off</button></div>
+      <label for="volume">Sound</label>
+      <input id="volume" type="range" min="0" max="1" step="0.05" value="0.8">
+    </div>
+  </footer>
+</div>
+
+<div id="pause" class="layer" hidden>
+  <div class="card">
+    <h2>Paused</h2>
+    <div class="row">
+      <button id="resume" class="primary">Drive on</button>
+      <button id="restart" class="ghost">Back to the farm</button>
+    </div>
+    <div id="settings-slot"></div>
+    <div class="hint">Lap targets: gold 2:40 · silver 2:55 · bronze 3:15. Drag to look around the car, scroll to zoom; <b>U</b> hides the instruments for a clean picture.</div>
+    <div class="hint">The skies are photographs and the ground, plants and building materials are scans from Poly Haven (polyhaven.com), public domain.</div>
+  </div>
+</div>
+
+<div id="loading" class="layer">
+  <h1>Sunday Drive</h1>
+  <p>1967 Coronet R/T</p>
+  <div id="bar"><i></i></div>
+  <div id="step">Warming up</div>
+  <div id="fail" hidden></div>
+</div>
+
+<script>
+  // The game is src/main.js and the modules it imports. (three.js is fetched by src/three.js:
+  // the copy in vendor/ when this folder is played locally, a CDN otherwise.)
+  import('./src/main.js').catch((e) => {
+    console.error(e);
+    const f = document.getElementById('fail');
+    if (f && f.hidden) {
+      f.hidden = false;
+      f.textContent = 'The game could not be loaded (' + (e && e.message ? e.message : e) + '). Reloading the page usually helps.';
+      for (const id of ['bar', 'step']) document.getElementById(id).hidden = true;
+    }
+  });
+</script>
+</body>
+</html>
