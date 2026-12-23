@@ -22,6 +22,9 @@ const passMaterial = (o) => new THREE.ShaderMaterial({ vertexShader: SCREEN_VERT
 const BLOOM_LEVELS = 5;
 const KERNELS = [3, 5, 7, 9, 11];
 const LEVEL_WEIGHTS = [1.0, 0.8, 0.6, 0.4, 0.2];
+// the threshold in the light of the scene, and the exposure of the sky it was set under (Fair)
+const BLOOM_THRESHOLD = 2.2;
+const BLOOM_EXPOSURE = 0.78;
 
 const BRIGHT_FRAGMENT = `
   #include <common>
@@ -57,7 +60,7 @@ function gaussian(radius) {
 }
 
 class Bloom {
-  constructor(width, height, { strength = 0.16, radius = 0.55, threshold = 2.2 } = {}) {
+  constructor(width, height, { strength = 0.16, radius = 0.55, threshold = BLOOM_THRESHOLD } = {}) {
     this.strength = strength;
     this.radius = radius;
     const target = () => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, depthBuffer: false });
@@ -595,7 +598,10 @@ export class Pipeline {
     this.triangle = new THREE.Mesh(screenTriangle(), null);
     this.triangle.frustumCulled = false;
     this.flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.bloom = this.options.bloom ? new Bloom(size.x, size.y) : null;
+    // What glows is what lies well above white in the developed picture. The threshold is counted in the light of the
+    // scene, before the exposure: under a sky that is developed with a small exposure (a strong sun) it is raised by as
+    // much, or sunlit paint and road markings would glow where under the other skies only glints and lamps do.
+    this.bloom = this.options.bloom ? new Bloom(size.x, size.y, { threshold: Math.max(BLOOM_THRESHOLD, (BLOOM_THRESHOLD * BLOOM_EXPOSURE) / this.options.exposure) }) : null;
 
     const uniforms = {
       tDiffuse: { value: this.target.texture },

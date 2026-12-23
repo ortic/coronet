@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 11:50 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 11:55 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -8,7 +8,7 @@ Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Pr
 
 - Die **Acht-Stunden-Runde ist gelaufen** (22.12. rund 20 Minuten, 23.12. von 05:20 bis gegen 13:00 Uhr): Spielbild rendern,
   Ausschnitt für Ausschnitt neben das Zielbild und neben dein Foto legen, die grösste Abweichung beheben, wieder rendern.
-- Das **Artefakt auf claude.ai ist auf diesem Stand** (privat, 139 Dateien, 41 MB, letzte Version `1798036982-bc5a`,
+- Das **Artefakt auf claude.ai ist auf diesem Stand** (privat, 139 Dateien, 41 MB, letzte Version `1798037464-3ee8`,
   https://claude.ai/artifact/UqcgZsAY1J9Pc8DxDSgAyG).
 - Seit dem 23.12. gibt es ein **Git-Repository** (`master` → `git@github.com:ortic/coronet.git`, öffentlich) und eine
   **GitHub-Seite**, auf der das Spiel läuft: https://ortic.github.io/coronet/ (siehe „Git und GitHub Pages").
@@ -118,6 +118,15 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - Abnutzung der Strasse (Flicken, Risse, Teerfugen, ausgefranster Rand), durchhängende Leitungsdrähte, verwitterte Zaunpfähle,
   Lattenzaun, Kilometerstein, Furchen der Äcker ohne Moiré, weniger und bessere Kiesel.
 
+### Glühen hängt an der Belichtung (`src/render/pipeline.js`)
+- Unter „Afternoon" lag ein gelblicher Schein um den besonnten Lack, und der Zierstreifen an der Flanke war fast überstrahlt.
+  Grund: Die Schwelle, ab der etwas glüht, zählt im Licht der Szene (vor der Belichtung) und stand fest auf 2,2. „Afternoon"
+  wird mit Belichtung 0,27 entwickelt (seine Sonne ist stark); dort lag gewöhnlicher besonnter Lack über der Schwelle.
+- Jetzt: Schwelle = 2,2 × 0,78 / Belichtung, mindestens 2,2 (`BLOOM_THRESHOLD`, `BLOOM_EXPOSURE` = die Belichtung von „Fair",
+  unter der die Schwelle eingestellt wurde). „Afternoon" 6,36; „Fair" unverändert 2,2 (Titel im Mittel 121/119/106 vorher wie
+  nachher); „Veiled", „Clouded", „Evening" haben höhere Belichtung als „Fair" und bleiben deshalb ebenfalls bei 2,2.
+- Die Schwelle wird beim Bau der Pipeline gesetzt; ein Himmelswechsel im Menü baut sie neu (`applyQuality`).
+
 ### Konsole beim ersten Laden (`src/render/pipeline.js`)
 - Wer das Spiel zum ersten Mal lud (leerer Shader-Zwischenspeicher), sah eine Warnung: „X3595: gradient instruction used in a
   loop with varying iteration". Sie kam vom Shader der Umgebungsverdeckung (`AO_COMMON`/`AO_FRAGMENT`): er las die Tiefe in
@@ -162,9 +171,9 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 | Stoppelfeld | 170/143/105 | 195/168/120 | Ton passt (B/R 0.61 gegen 0.62) |
 | untere linke Zellen | | +42/+26 | im Zielbild liegt dort der lange Wagenschatten (tiefere Sonne) |
 
-Titel unter „Afternoon" (anderes Licht, kein Vergleich mit dem Zielbild Stelle für Stelle): Flanke in der Sonne 241/228/166
-(dein Foto 245/229/113), Haube 226/213/155 (Zielbild 227/212/176), Asphalt besonnt 119/106/86 (Zielbild 107/97/85), Asphalt im
-Wagenschatten 60/55/45, Himmel oben 119/144/177, Gras besonnt 118/113/60 (Zielbild 126/113/64), ganzes Bild 124/124/107.
+Titel unter „Afternoon" (anderes Licht, kein Vergleich mit dem Zielbild Stelle für Stelle): Flanke in der Sonne 234/219/145
+(dein Foto 245/229/113), Haube 212/197/136 (Zielbild 227/212/176), Asphalt besonnt 116/104/84 (Zielbild 107/97/85), Asphalt im
+Wagenschatten 54/50/43, Himmel oben 118/144/177, Gras besonnt 115/110/58 (Zielbild 126/113/64), ganzes Bild 118/118/105.
 Bild: `dev/reference/renders/title-afternoon-2026-12-23.png`.
 
 **Messregel:** Boxen nie blind setzen. `python3 -I dev/compare/gridcrop.py <bild> x0 y0 x1 y1 <aus.png> [raster] [vergrösserung]`
@@ -229,7 +238,7 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
 ## Artefakt auf claude.ai
 
 - https://claude.ai/artifact/UqcgZsAY1J9Pc8DxDSgAyG (Slug `e1706f48-ed4c-4e1d-a7d9-1980288cfbeb`), **privat**, Stand 23.12.,
-  Version `1798036982-bc5a`, 139 eigene Dateien.
+  Version `1798037464-3ee8`, 139 eigene Dateien.
 - Aktualisieren: `get_artifact` (Version holen), `list_files`, dann `publish_files` im Patch-Modus: `index.html`, `src/**`,
   `assets/**`; **nie** `vendor/`, `dev/`, `tools/`, auch nicht dieses Dokument. Für alles auf einmal fünf Pakete
   (Hof-Bilder, Boden, Himmel, Pflanzen + CREDITS, zuletzt Seite + Code + `coronet.json`), damit die Seite erst mit dem letzten
