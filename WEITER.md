@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 11:45 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 11:50 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -8,7 +8,7 @@ Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Pr
 
 - Die **Acht-Stunden-Runde ist gelaufen** (22.12. rund 20 Minuten, 23.12. von 05:20 bis gegen 13:00 Uhr): Spielbild rendern,
   Ausschnitt für Ausschnitt neben das Zielbild und neben dein Foto legen, die grösste Abweichung beheben, wieder rendern.
-- Das **Artefakt auf claude.ai ist auf diesem Stand** (privat, 139 Dateien, 41 MB, letzte Version `1798036335-4954`,
+- Das **Artefakt auf claude.ai ist auf diesem Stand** (privat, 139 Dateien, 41 MB, letzte Version `1798036982-bc5a`,
   https://claude.ai/artifact/UqcgZsAY1J9Pc8DxDSgAyG).
 - Seit dem 23.12. gibt es ein **Git-Repository** (`master` → `git@github.com:ortic/coronet.git`, öffentlich) und eine
   **GitHub-Seite**, auf der das Spiel läuft: https://ortic.github.io/coronet/ (siehe „Git und GitHub Pages").
@@ -118,6 +118,16 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - Abnutzung der Strasse (Flicken, Risse, Teerfugen, ausgefranster Rand), durchhängende Leitungsdrähte, verwitterte Zaunpfähle,
   Lattenzaun, Kilometerstein, Furchen der Äcker ohne Moiré, weniger und bessere Kiesel.
 
+### Konsole beim ersten Laden (`src/render/pipeline.js`)
+- Wer das Spiel zum ersten Mal lud (leerer Shader-Zwischenspeicher), sah eine Warnung: „X3595: gradient instruction used in a
+  loop with varying iteration". Sie kam vom Shader der Umgebungsverdeckung (`AO_COMMON`/`AO_FRAGMENT`): er las die Tiefe in
+  seiner Schleife mit `texture2D`. Jetzt `textureLod(…, 0.0)`; das Bild ist gleich (Kontrollbild `&debug=aoraw` im Mittel
+  168,1 vorher wie nachher). Geprüft mit frischem Profil: sieben Ladevorgänge über alle Stufen und drei Himmel, keine Zeile.
+- So findet man so etwas: `FRESH=1 PORT=9335 dev/compare/edge.sh` (leeres Profil), dann mit `CDP=http://127.0.0.1:9335 LOG=1`
+  laden und in der Seite jedes Programm nach seinem Protokoll fragen:
+  `game.renderer.info.programs.map(p => gl.getProgramInfoLog(p.program))` mit `gl = game.renderer.getContext()`.
+  Ein Profil ist nach dem ersten Laden nicht mehr kalt: für jeden Versuch neu starten, die Profilordner danach löschen.
+
 ### Git und GitHub Pages
 - Der Projektordner ist seit dem 23.12. ein Git-Repository: Zweig `master`, Gegenstelle `origin` =
   `git@github.com:ortic/coronet.git`. **Das Repository ist öffentlich.** Im Repository: `index.html`, `src/`, `assets/`,
@@ -215,14 +225,11 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
 8. **Scheunenrampe** ist für die Kollision eine Wand.
 9. **Ladegewicht:** 41 MB (davon `assets/coronet.json` 7,2 MB als JSON, `assets/ground/asphalt_s.jpg` 2,9 MB).
 10. Das Land rechnet den Schattenfilter auf jedem Pixel (Leistung, Hinweis von B).
-11. Beim allerersten Laden (leerer Shader-Zwischenspeicher) steht eine **Warnung** in der Konsole: „X3595: gradient instruction
-    used in a loop with varying iteration" (ein Texturzugriff mit automatischer Ableitung in einer Schleife; welcher Shader,
-    ist nicht geklärt). Kein Fehler, das Bild stimmt; sauberer wäre dort `textureLod`/`textureGrad`.
 
 ## Artefakt auf claude.ai
 
 - https://claude.ai/artifact/UqcgZsAY1J9Pc8DxDSgAyG (Slug `e1706f48-ed4c-4e1d-a7d9-1980288cfbeb`), **privat**, Stand 23.12.,
-  Version `1798036335-4954`, 139 eigene Dateien.
+  Version `1798036982-bc5a`, 139 eigene Dateien.
 - Aktualisieren: `get_artifact` (Version holen), `list_files`, dann `publish_files` im Patch-Modus: `index.html`, `src/**`,
   `assets/**`; **nie** `vendor/`, `dev/`, `tools/`, auch nicht dieses Dokument. Für alles auf einmal fünf Pakete
   (Hof-Bilder, Boden, Himmel, Pflanzen + CREDITS, zuletzt Seite + Code + `coronet.json`), damit die Seite erst mit dem letzten
@@ -245,7 +252,8 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
   `window.game` (world, vehicle, car, cameras, audio, settings, stats, renderer, `pipeline`, `reflections`, state, start, applyQuality, hud).
 - **Edge ohne Fenster:** `dev/compare/edge.sh` (Port 9333, eigenes Profil `claude-sunday-drive-edge` im Windows-Temp-Ordner,
   **stumm**), `edge.sh stop`; für Geschwindigkeitsmessungen `edge.sh bench` (Port 9334, Profil `…-bench`, ohne
-  Bildratenbremse, 1920×1080), `edge.sh bench stop`. Alle vier Aufrufe sind am 23.12. erprobt. Braucht WSLs gespiegeltes Netz. Grafikkarte: NVIDIA RTX. Sichtbares Fenster für dich:
+  Bildratenbremse, 1920×1080), `edge.sh bench stop`; `FRESH=1 PORT=9335 edge.sh` für eines mit leerem Profil (siehe „Konsole
+  beim ersten Laden"). Alle Aufrufe sind am 23.12. erprobt. Braucht WSLs gespiegeltes Netz. Grafikkarte: NVIDIA RTX. Sichtbares Fenster für dich:
   `cd /mnt/c && cmd.exe /c start "" msedge "http://localhost:8137/?quality=high"`.
 - **Werkzeugordner:** Die Browser-Skripte brauchen `playwright-core`; das liegt nur in einem Arbeitsordner ausserhalb des Projekts
   (zuletzt im Scratchpad der Sitzung, der beim Aufräumen verschwindet). Neu anlegen: leerer Ordner, `npm i playwright-core@1.66.1`,

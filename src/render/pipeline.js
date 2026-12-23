@@ -142,8 +142,10 @@ const AO_COMMON = `
   vec2 snap( vec2 uv ) {
     return ( floor( uv * uProj.zw ) + 0.5 ) / uProj.zw;
   }
+  // (read without the automatic choice of a smaller copy: the depth picture has none, and that choice is undefined
+  // inside the loop below, which the shader compiler warns of)
   float viewZ( vec2 uv ) {
-    return perspectiveDepthToViewZ( texture2D( tDepth, uv ).x, uNearFar.x, uNearFar.y );
+    return perspectiveDepthToViewZ( textureLod( tDepth, uv, 0.0 ).x, uNearFar.x, uNearFar.y );
   }
   vec3 viewPos( vec2 uv, float z ) {
     return vec3( ( uv * 2.0 - 1.0 ) * uProj.xy * - z, z );
@@ -159,7 +161,7 @@ const AO_FRAGMENT = `
   const int SAMPLES = 12;
   void main() {
     vec2 here = snap( vUv );
-    float depth = texture2D( tDepth, here ).x;
+    float depth = textureLod( tDepth, here, 0.0 ).x;
     if ( depth >= 0.99999 ) {
       gl_FragColor = vec4( 1.0 );
       return;
