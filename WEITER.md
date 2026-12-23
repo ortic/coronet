@@ -1,6 +1,7 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:36 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:46 Uhr. **Das Projekt ruht** (dein Wunsch vom 23.12.: „alles auf github stellen und dann lassen
+wir es für eine weile"). Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -16,7 +17,8 @@ Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Pr
 - **Der nächste grosse Schritt steht fest** (Schwäche 1): ein Himmel mit tiefer Sonne **und** Wolken aus einem gewöhnlichen
   Panorama, aus dem Bäume und Boden herausgerechnet werden. Drei Kandidaten sind vermessen, und das Herausrechnen ist als
   Option im Himmelswerkzeug angelegt und erprobt (noch nicht ausgereift; kein neuer Himmel im Spiel).
-- **Offen ist eine Frage an dich** (siehe „Offene Frage"): ob Zielbild und Autofoto auch ins öffentliche Repository sollen.
+- **Alles liegt im Repository** (dein Entscheid vom 23.12.): auch Zielbild, Autofoto, das Überlagerungsbild und `dev/wip/`.
+  Im Arbeitsordner gibt es nichts mehr, was nicht auch auf GitHub ist. Es ist keine Frage offen.
 - Alle Prüfungen am **Endstand um 12:00 Uhr wiederholt und bestanden** (siehe „Tests und Sollwerte"): Fahrtests mit den
   Sollwerten, 20 Ladevorgänge über alle Stufen und Himmel ohne Fehler, keine Zeile in der Konsole, auch nicht beim ersten Laden.
 - Vier Nebenaufträge (Auto aussen, Auto innen/Fahrer, Pflanzen, Strasse/Hof/Land) sind **beendet**; ihre Schlussberichte liegen in
@@ -48,6 +50,7 @@ aber einen halben Tag.
 11. „commit to master and push here git@github.com:ortic/coronet.git" (23.12.: erledigt, siehe „Git und GitHub Pages").
 12. „kannst du eine github page aktivieren damit wir das Spiel sehen können" (23.12.: https://ortic.github.io/coronet/).
 13. „can you mute your headless browser" (23.12.: `--mute-audio` steht fest in `dev/compare/edge.sh`).
+14. „ist es gut genug, alles auf github stellen und dann lassen wir es für eine weile" (23.12.: erledigt; das Projekt ruht).
 
 Die Bilder dazu: `dev/reference/target.webp` (Zielbild), `dev/reference/car-photo.png` (dein Foto, 700×420; **für das Auto hat das
 Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein Screenshot von früher).
@@ -143,11 +146,15 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 ### Git und GitHub Pages
 - Der Projektordner ist seit dem 23.12. ein Git-Repository: Zweig `master`, Gegenstelle `origin` =
   `git@github.com:ortic/coronet.git`. **Das Repository ist öffentlich.** Im Repository: `index.html`, `src/`, `assets/`,
-  `vendor/`, `tools/`, `dev/` (ohne die unten genannten Bilder und ohne `dev/wip/`), `serve.mjs`, dieses Dokument.
-- **Nicht im Repository** (stehen in `.gitignore`, bleiben im Arbeitsordner): `dev/reference/target.webp` (Zielbild),
-  `dev/reference/car-photo.png` (dein Foto), `dev/reference/renders/target-over-title-*.png` (daraus gemacht) und `dev/wip/`
-  (Arbeitskopien, Berichte der Nebenaufträge). Grund: Herkunft und Rechte von Zielbild und Foto kenne ich nicht, und ein
-  öffentlicher Push lässt sich nicht zurückholen. Wer das Repository frisch holt, hat diese Bilder also nicht.
+  `vendor/`, `tools/`, `dev/`, `serve.mjs`, dieses Dokument: **alles**, was im Arbeitsordner liegt.
+- Zuerst hielt ich Zielbild (`dev/reference/target.webp`), dein Foto (`dev/reference/car-photo.png`), das daraus gemachte
+  Überlagerungsbild und `dev/wip/` zurück, weil ich Herkunft und Rechte der Bilder nicht kenne. Auf deinen Entscheid vom
+  23.12. („alles auf github stellen") sind sie jetzt drin. Vorher nachgesehen: alle drei Bilder ganz angesehen, keine
+  Metadaten (kein Aufnahmeort, kein Gerät, kein Name), das Kennzeichen im Foto ist nicht lesbar; in `dev/wip/` steht nichts
+  Persönliches. `.gitignore` nennt nur noch, was Werkzeuge hinterlassen (`node_modules/`, `*.ppm`).
+- In `dev/wip/`: die vier Schlussberichte der Nebenaufträge (`berichte-2026-12-23/`) und zwei Arbeitskopien des Automodells
+  (`a1.json` ist gleich `assets/coronet.json`, `a2.json` ein Stand von 08:48 Uhr). Die Bilder, die die Berichte nennen
+  (`a1/…`, `c/k25_road.png` und so weiter), lagen in einem Arbeitsordner ausserhalb des Projekts (6 GB) und sind nicht aufbewahrt.
 - **GitHub Pages** ist eingeschaltet (Zweig `master`, Wurzelordner, mit leerer `.nojekyll`): https://ortic.github.io/coronet/
   baut nach jedem Push in etwa einer Minute neu. Dort kommt three.js vom CDN (wie im Artefakt). Geprüft: Titelbild und Fahrt
   laden von dort ohne Fehler. Stand prüfen: `gh api repos/ortic/coronet/pages/builds/latest`.
@@ -158,8 +165,10 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - Commits vom 23.12.: `d0912ed` (erster Stand), `10cfee7` (`.nojekyll` für die Seite), `9fb93ad` (Himmel „Afternoon"),
   `6856a19` (Verdeckungs-Shader ohne Warnung, `FRESH=1` in `edge.sh`), `9c38193` (Glühen hängt an der Belichtung), danach
   noch dieses Dokument (`54eb757`), zwei kleine Himmelswerkzeuge in `tools/` (`71793fb`, `98dbbd3`) und zuletzt die Option
-  im Himmelswerkzeug, Bäume und Boden herauszurechnen (`72e5c18`, `79773bd`). Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
-  Repository und Seite denselben Stand zeigen wie das Artefakt. In einer neuen Runde gilt wieder: erst auf Verlangen.
+  im Himmelswerkzeug, Bäume und Boden herauszurechnen (`72e5c18`, `79773bd`). Verlangt waren der Commit und die Seite; die
+  Commits nach dem ersten habe ich nachgeschoben, damit Repository und Seite denselben Stand zeigen wie das Artefakt.
+  Der letzte Commit des Tages bringt auf dein Verlangen („alles auf github stellen") das bis dahin Zurückgehaltene und
+  drei Werkzeuge aus dem Werkzeugordner. In einer neuen Runde gilt wieder: erst auf Verlangen.
 
 ### Edge ohne Ton
 - Die fensterlosen Edge-Instanzen spielten das Motorgeräusch ab. `dev/compare/edge.sh` startet sie jetzt mit `--mute-audio`;
@@ -330,6 +339,10 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
   Laufzeit, `WAIT2=`); `seq.mjs <ordner> <präfix> <adresse>` (Bildfolge), `launch.mjs` (Anfahren), `smoke.mjs` (Rauch und Staub),
   `early.mjs` (Ladebildschirm), `touchshot.mjs` (Handy quer und hoch, vier Bilder), `cubeface.mjs <adresse> <präfix>` (die sechs
   Seiten des Spiegelwürfels), `ev.mjs <adresse> <ausdruck>`, `chunk.mjs <three.module.js> <name>` (ein Shader-Baustein von three.js).
+- **Seit dem 23.12. auch im Projekt** (vorher nur im Werkzeugordner): `dev/compare/lowsun.py <titel.png>` (Tabelle Zielbild
+  gegen einen Titel unter tiefer Sonne im Gegenlicht, `&sky=afternoon&sun=247`), `dev/compare/b_toggle.mjs` (was Land,
+  Bewuchs und Wald je kosten: schaltet sie in einer Seite ein und aus), `dev/compare/cdptest.mjs` (mit welcher Grafikkarte
+  der Browser zeichnet).
 - **Messen:** `gridcrop.py` (siehe Messregel), `box.py name=x0,y0,x1,y1 … -- <bild> …` (Mittelwerte von Boxen in mehreren
   Bildern nebeneinander), `regions.py`, `cmp.py`, `match.mjs`, `skystat.py`; Python immer `python3 -I` (Pillow ja, numpy nein).
 - **Himmel abstimmen:** die Werte stehen in `SKIES` (`src/world/sky.js`); nach jeder Änderung Titel rendern und mit `box.py`
@@ -411,12 +424,15 @@ halbe Bildrate; die Wiederholung nicht: Die Grafikkarte war kurz anderweitig bel
 - Nur Poly Haven (CC0) als fremdes Material, alles in `assets/CREDITS.md` nennen.
 - Keine Nachbildung eines bestehenden Spiels: das HUD des Zielbilds wird nicht übernommen.
 - Git: committen und pushen nur auf Verlangen. Das Repository und die GitHub-Seite sind öffentlich, das Artefakt bleibt privat.
+  Im Repository liegt alles, auch die Vorlagenbilder (dein Entscheid vom 23.12.).
 - In dieses Dokument gehört nichts Persönliches (Namen, lokale Pfade mit Benutzernamen): es liegt im öffentlichen Repository.
 - Nicht geprüft werden kann von hier: das Verhalten innerhalb von claude.ai selbst (geprüft ist das Laden mit `&cdn`).
 
-## Offene Frage
+## Wenn es weitergeht
 
-Zielbild (`dev/reference/target.webp`), dein Autofoto (`dev/reference/car-photo.png`) und das daraus gemachte Überlagerungsbild
-sind bewusst **nicht** im öffentlichen Repository. Sollen sie hinein? Dann die drei Zeilen aus `.gitignore` nehmen, committen,
-pushen. Ebenso offen: ob dieses Dokument im öffentlichen Repository bleiben soll (es enthält deine Aufträge im Wortlaut und den
-Link des privaten Artefakts, sonst nichts Persönliches).
+Das Projekt ruht. Zum Wiedereinstieg: dieses Dokument lesen, `node serve.mjs 8137` starten, `dev/compare/edge.sh` für die
+fensterlosen Browser (stumm), dann einen Werkzeugordner ausserhalb des Projekts anlegen (siehe „Arbeitsweise und Werkzeuge":
+`npm i playwright-core@1.66.1`, die Skripte aus `dev/compare/` und `dev/tests/` hineinkopieren). Beim Aufhören am 23.12.
+waren die fensterlosen Browser beendet und ihre Profilordner im Windows-Temp-Ordner gelöscht (`edge.sh` legt sie neu an);
+der lokale Server lief noch für dein Edge-Fenster und endet mit der Sitzung. Der Werkzeugordner jener Sitzung ist geräumt.
+Der nächste Schritt steht unter „Bekannte Schwächen", Punkt 1.

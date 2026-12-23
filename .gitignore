@@ -1,12 +1,4 @@
-# Reference pictures that are not the game's own work, and what is made from them:
-# kept in the working folder, not in the repository.
-dev/reference/target.webp
-dev/reference/car-photo.png
-dev/reference/renders/target-over-title-*.png
-
-# work in progress: copies and notes of single work rounds
-dev/wip/
-
+# what the tools leave behind
 node_modules/
 *.ppm
 .DS_Store
