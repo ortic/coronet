@@ -12,8 +12,9 @@
 // sky above it: branches against the sky and foliage in shade are bluish too, but less so than the
 // sky. Trees and roofs are much darker than the sky above them without being blue, or green, or
 // brown and darker.
-// The sun and its glare are left out of the comparison and of the fill: brightness counts only up
-// to three times the level at which the sky's brightest tenth begins.
+// The sun and its glare are left out of the comparison: brightness counts only up to three times
+// the level at which the sky's brightest tenth begins. The fill keeps the glare under the sun (or
+// the sun's surroundings would get a step where the edge runs close below it), but not the disc.
 
 const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
@@ -119,9 +120,9 @@ export function clearHorizon(data, W, H, upTo) {
     let n = 0;
     for (let y = y0; y < y1; y++) {
       const o = (y * W + x) * 3;
-      // (glare is scaled down as a whole, so that it keeps its colour)
+      // (the sun's disc is scaled down as a whole, so that it keeps its colour)
       const l = lum(data[o], data[o + 1], data[o + 2]);
-      const k = l > ceiling ? ceiling / l : 1;
+      const k = l > 8 * ceiling ? (8 * ceiling) / l : 1;
       own[x * 3] += data[o] * k;
       own[x * 3 + 1] += data[o + 1] * k;
       own[x * 3 + 2] += data[o + 2] * k;

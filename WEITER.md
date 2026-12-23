@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:25 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:26 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -251,8 +251,8 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
    an den drei Kandidaten (1k) und als Probebau an `yellow_field` und `dry_orchard_meadow` (4k): die Bäume sind weg, der
    Himmel läuft glatt zum Horizont. **Noch zu tun an dem Schritt:** (a) bei voller Auflösung bleiben einzelne Astspitzen
    als dunkle Punkte stehen (nachputzen: was im Streifen über der Kante dunkler ist als seine Nachbarschaft, ersetzen);
-   (b) wo die Kante dicht unter der Sonne verläuft (`dry_orchard_meadow`), bekommt der Hof der Sonne eine Stufe (die
-   Füllfarbe ist dort gedeckelt); (c) Wolken, die von der Kante angeschnitten sind, hängen als weiche Schleier herab
+   (b) wo die Kante dicht unter der Sonne verläuft (`dry_orchard_meadow`), läuft der Hof der Sonne als gerade helle
+   Säule bis zum Horizont (schöner: mit dem Abstand zur Sonne abklingen lassen); (c) Wolken, die von der Kante angeschnitten sind, hängen als weiche Schleier herab
    (`belfast_farmhouse` links). Unsere Welt deckt selbst nur die untersten paar Grad ab; der Streifen darüber bis zur
    Kante bleibt also wolkenlos. Danach einen Himmel abstimmen wie „Afternoon" (Reihenfolge unter „Himmel abstimmen").
    Welchen: `belfast_farmhouse` für harte Schatten bei tiefer Sonne, `dry_orchard_meadow` für die schöneren Wolken;
