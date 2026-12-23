@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:16 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:18 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -247,7 +247,11 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
    Der andere Weg, die Wolken von „Fair" in einen tieferen Himmel zu setzen, bleibt heikel: Wolken sind nach der
    Sonnenhöhe beleuchtet.
    Unter „Afternoon": im Schatten bleibt der Lack leicht oliv (kühles Himmelslicht auf Gelb, dazu das gespiegelte Blau); der
-   Himmel ist in Blickrichtung weg von der Sonne wolkenlos; gegen die Sonne ist die Ferne stark aufgehellt (milchig).
+   Himmel ist in Blickrichtung weg von der Sonne wolkenlos; gegen die Sonne wirkt das Bild überstrahlt (weisser Himmel um
+   die Sonne, blasse Wiese). Gemessen in derselben Fahransicht (`&warp=60`) gegen „Fair" mit gleicher Sonnenrichtung
+   (`&sun=97`): Wiese 177/173/139 gegen 144/146/102, ferner Rücken 180/191/189 gegen 163/169/165. Das ist der Glanz des
+   Grases unter dem sehr hellen Himmel um die tiefe Sonne, kein Dunst (die Wiese ist nah). Belassen: es liest sich wie
+   ein Foto im Gegenlicht; wer es zähmen will, setzt am Glanz des Bewuchses an, nicht an `haze`.
 2. **Horizont rechts im Titel:** Hain mit kahlen Stämmen und bewaldeter Rücken statt offener Hügel (`WOODS` und der Ring in `layout.js`).
 3. **Bäume:** Kronen aus grossen Büscheln, wenig Licht-Schatten-Modellierung in den Kronen, ferne Fichten heller als nahe.
 4. **Auto:** Scheinwerfer ohne Struktur im Glas (das Foto zeigt Flecken und eine scharfe Horizontlinie); Flanke im Gegenlicht
