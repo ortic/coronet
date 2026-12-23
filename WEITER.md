@@ -1,12 +1,12 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:31 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:36 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
 ## Kurzfassung
 
-- Die **Acht-Stunden-Runde ist gelaufen** (22.12. rund 20 Minuten, 23.12. von 05:20 bis gegen 13:00 Uhr): Spielbild rendern,
+- Die **Acht-Stunden-Runde ist gelaufen** (22.12. rund 20 Minuten, 23.12. von 05:20 bis 12:45 Uhr): Spielbild rendern,
   Ausschnitt für Ausschnitt neben das Zielbild und neben dein Foto legen, die grösste Abweichung beheben, wieder rendern.
 - Das **Artefakt auf claude.ai ist auf diesem Stand** (privat, 139 Dateien, 41 MB, letzte Version `1798037464-3ee8`,
   https://claude.ai/artifact/UqcgZsAY1J9Pc8DxDSgAyG).
@@ -252,8 +252,13 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
    oder dunkler **und** weniger blau als der Himmel darüber; oder grün; oder braun und dunkler), glättet die Kante und füllt
    darunter mit der Himmelsfarbe an der Kante, die zum Horizont hin in das Mittel der weiteren Umgebung übergeht. Erprobt
    an den drei Kandidaten (1k) und als Probebau an `yellow_field` und `dry_orchard_meadow` (4k): die Bäume sind weg, der
-   Himmel läuft glatt zum Horizont. **Noch zu tun an dem Schritt:** (a) bei voller Auflösung bleiben einzelne Astspitzen
-   als dunkle Punkte stehen (nachputzen: was im Streifen über der Kante dunkler ist als seine Nachbarschaft, ersetzen);
+   Himmel läuft glatt zum Horizont. **Noch zu tun an dem Schritt:** (a) bei voller Auflösung bleiben Büschel von Astspitzen
+   als dunkle Flecken stehen, 2–5° breit, knapp über der Kante und meist vor grauer oder weisser Wolke (dort sind sie weder
+   viel dunkler noch weniger blau als der Hintergrund, die Kantenregeln greifen nicht). Versucht und wieder verworfen: ein
+   Nachputzen, das jedes Pixel mit seiner Zeile links und rechts vergleicht (±1,5° vor dem Füllen, ±5° nach dem Füllen):
+   es nimmt nur einen Teil weg. Besserer Ansatz: senkrecht vergleichen – nach dem ersten Füllen gilt in den 8° über der
+   Kante alles als Baum, was dunkler ist als der Himmel direkt darüber **und** als die Füllung darunter; die Kante dieser
+   Spalte dann darüber legen und neu füllen;
    (b) wo die Kante dicht unter der Sonne verläuft (`dry_orchard_meadow`), läuft der Hof der Sonne als gerade helle
    Säule bis zum Horizont (schöner: mit dem Abstand zur Sonne abklingen lassen); (c) Wolken, die von der Kante angeschnitten sind, hängen als weiche Schleier herab
    (`belfast_farmhouse` links). Unsere Welt deckt selbst nur die untersten paar Grad ab; der Streifen darüber bis zur
