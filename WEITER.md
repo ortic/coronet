@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:26 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:31 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -151,6 +151,9 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - **GitHub Pages** ist eingeschaltet (Zweig `master`, Wurzelordner, mit leerer `.nojekyll`): https://ortic.github.io/coronet/
   baut nach jedem Push in etwa einer Minute neu. Dort kommt three.js vom CDN (wie im Artefakt). Geprüft: Titelbild und Fahrt
   laden von dort ohne Fehler. Stand prüfen: `gh api repos/ortic/coronet/pages/builds/latest`.
+  **Nach jedem Push den Bau abwarten, bevor der nächste folgt:** zwei Pushes innert einer halben Minute liessen den Bau am
+  23.12. zweimal sofort scheitern („Page build failed", Dauer 0); die Seite zeigte so lange den letzten gelungenen Stand.
+  Neu anstossen: `gh api -X POST repos/ortic/coronet/pages/builds` (danach „built").
 - Commits: englische Nachricht; committen und pushen nur, wenn du es verlangst (am 23.12. verlangt).
 - Commits vom 23.12.: `d0912ed` (erster Stand), `10cfee7` (`.nojekyll` für die Seite), `9fb93ad` (Himmel „Afternoon"),
   `6856a19` (Verdeckungs-Shader ohne Warnung, `FRESH=1` in `edge.sh`), `9c38193` (Glühen hängt an der Belichtung), danach
