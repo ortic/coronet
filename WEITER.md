@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:09 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:16 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -13,6 +13,8 @@ Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Pr
 - Seit dem 23.12. gibt es ein **Git-Repository** (`master` → `git@github.com:ortic/coronet.git`, öffentlich) und eine
   **GitHub-Seite**, auf der das Spiel läuft: https://ortic.github.io/coronet/ (siehe „Git und GitHub Pages").
 - Neu am Ende der Runde: ein fünfter Himmel **„Afternoon"** mit tiefer Sonne (28°), im Menü wählbar. „Fair" bleibt Vorgabe.
+- **Der nächste grosse Schritt steht fest** (Schwäche 1): ein Himmel mit tiefer Sonne **und** Wolken aus einem gewöhnlichen
+  Panorama, aus dem Bäume und Boden herausgerechnet werden. Drei Kandidaten sind vermessen, einer mit der Sonne auf 30,1°.
 - **Offen ist eine Frage an dich** (siehe „Offene Frage"): ob Zielbild und Autofoto auch ins öffentliche Repository sollen.
 - Alle Prüfungen am **Endstand um 12:00 Uhr wiederholt und bestanden** (siehe „Tests und Sollwerte"): Fahrtests mit den
   Sollwerten, 20 Ladevorgänge über alle Stufen und Himmel ohne Fehler, keine Zeile in der Konsole, auch nicht beim ersten Laden.
@@ -151,7 +153,7 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - Commits: englische Nachricht; committen und pushen nur, wenn du es verlangst (am 23.12. verlangt).
 - Commits vom 23.12.: `d0912ed` (erster Stand), `10cfee7` (`.nojekyll` für die Seite), `9fb93ad` (Himmel „Afternoon"),
   `6856a19` (Verdeckungs-Shader ohne Warnung, `FRESH=1` in `edge.sh`), `9c38193` (Glühen hängt an der Belichtung), danach
-  noch dieses Dokument. Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
+  noch dieses Dokument (`54eb757`) und zuletzt die zwei kleinen Himmelswerkzeuge in `tools/`. Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
   Repository und Seite denselben Stand zeigen wie das Artefakt. In einer neuen Runde gilt wieder: erst auf Verlangen.
 
 ### Edge ohne Ton
@@ -200,6 +202,12 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
   langen Schatten, aber einen doppelt so langen wie im Zielbild, eine dunkle olivgrüne Flanke (103/99/52 gegen 140/130/84) und
   einen fast leeren Himmel: schlechter als der jetzige „Fair". Von der Seite beleuchtet (Azimut 97) ist er dagegen ein
   stimmiger eigener Himmel.
+- **Poly Havens reine Himmel („puresky") sind ausgeschöpft.** Von den 59 sind 12 in voller Grösse und 24 als Vorschau
+  angesehen; die übrigen 23 scheiden nach ihren eigenen Angaben aus (Nacht, bedeckt, Nebel, wolkenlos oder Sonne am
+  Horizont). Am nächsten kämen `table_mountain_1` und `_2` (Wolkenmassen, harte Schatten), aber ihre Sonne steht nur etwa
+  10–16° hoch. Nicht nochmals durchsehen; weiter geht es mit gewöhnlichen Panoramen (Schwäche 1). Von diesen sind die 63
+  durchgesehen, die als Morgen oder Nachmittag, teils bewölkt, mit offenem Himmel und mittlerem oder hohem Kontrast
+  verzeichnet sind; die brauchbaren stehen unter Schwäche 1.
 - **„Afternoon" bekommt keine geliehenen Wolken (`more`).** Die wenigen Wolken dieses Fotos stehen im hellen Hof der Sonne;
   `lend` holt deshalb den Hof mit und setzt einen weissen Fleck ins Blau.
 - **`fill` bei „Afternoon" nicht wärmer machen:** mit `[8.0, 6.3, 4.7]` wird der Schatten auf dem Asphalt braun (62/54/43).
@@ -220,10 +228,24 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
 ## Bekannte Schwächen, nach Sichtbarkeit (= nächste Schritte)
 
 1. **Licht unter „Fair":** Sonne 48° statt rund 30° hoch: kürzere Schatten, weniger warmes Streiflicht, kein Schattenband
-   auf dem Bankett. Ein passendes Himmelsfoto (tiefe Sonne **und** Quellwolken) gibt es bei Poly Haven nicht (siehe
-   „Entschieden"). Bleibende Wege: die Wolken von „Fair" in einen tieferen Himmel setzen (zwei Fotos mischen: heikel, weil
-   Wolken nach der Sonnenhöhe beleuchtet sind), oder die übrigen 47 „puresky"-Aufnahmen durchsehen, die nach ihren
-   Stichwörtern nicht in Frage kamen (Abend, bedeckt, Nacht).
+   auf dem Bankett. Unter Poly Havens **reinen** Himmeln („puresky", 59 Stück) gibt es keinen mit tiefer Sonne **und**
+   Quellwolken: alle sind durchgesehen (siehe „Entschieden"). **Nächster Schritt: ein gewöhnliches Panorama nehmen und
+   Bäume und Boden herausrechnen.** Drei Kandidaten sind gefunden und vermessen (Sonnenhöhe mit `tools/sky-sun.mjs` aus
+   der 1k-Fassung; Schattenlänge = Höhe × Faktor; das Zielbild hat rund 1,7, „Fair" 0,9, „Afternoon" 1,9):
+   - `yellow_field`: Sonne **30,1°** (Faktor 1,7, wie das Zielbild), grosse weiche Wolkenmassen mit Blau dazwischen, oben
+     ein dünner Schleier; die Sonne steht am Rand einer hellen Wolke. Bäume ragen ringsum bis etwa 18° über den Horizont.
+   - `dry_orchard_meadow`: Sonne 22,7° (Faktor 2,4), klares Blau mit einer schönen Gruppe weisser Quellwolken (40–55° hoch)
+     und weiteren rechts der Sonne. Obstbäume unter der Sonne bis etwa 15°, links bis etwa 28°.
+   - `belfast_farmhouse`: Sonne 21,6° (Faktor 2,5), tiefblauer Himmel mit wenigen kleinen Quellwolken. Ein grosser Baum
+     verdeckt einen rund 70° breiten Sektor bis 55° hinauf, sonst Bäume bis etwa 25°.
+   Dafür braucht `tools/build-sky.mjs` einen neuen Schritt: je Bildspalte von oben bis zum ersten Baum-Pixel gehen (dunkel
+   und grünlich gegen den Himmel), die Kante glätten und alles darunter mit der Himmelsfarbe an der Kante füllen, zum
+   Horizont hin heller. Unsere Welt deckt selbst nur die untersten paar Grad ab; der Streifen darüber bis zur Kante bliebe
+   also wolkenlos. Danach abstimmen wie „Afternoon" (Reihenfolge unter „Himmel abstimmen"). Aufwand: rund zwei Stunden.
+   Zu tief stehen `dry_meadow` (17,4°), `oberer_kuhberg` (11,4°), `museumplein` (7,9°). Quellwolkenfelder mit hoher Sonne
+   wie „Fair" haben `air_museum_playground`, `ludwikowice_farmland`, `quarry_03`, `derelict_airfield_01` (kein Gewinn).
+   Der andere Weg, die Wolken von „Fair" in einen tieferen Himmel zu setzen, bleibt heikel: Wolken sind nach der
+   Sonnenhöhe beleuchtet.
    Unter „Afternoon": im Schatten bleibt der Lack leicht oliv (kühles Himmelslicht auf Gelb, dazu das gespiegelte Blau); der
    Himmel ist in Blickrichtung weg von der Sonne wolkenlos; gegen die Sonne ist die Ferne stark aufgehellt (milchig).
 2. **Horizont rechts im Titel:** Hain mit kahlen Stämmen und bewaldeter Rücken statt offener Hügel (`WOODS` und der Ring in `layout.js`).
@@ -282,6 +304,13 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
 - **Himmel abstimmen:** die Werte stehen in `SKIES` (`src/world/sky.js`); nach jeder Änderung Titel rendern und mit `box.py`
   messen (rund 15 s je Versuch). Reihenfolge, die sich bewährt hat: Sonnenrichtung mit `&sun=` durchprobieren, dann Belichtung
   am besonnten Asphalt, `fill` am Schatten (Strasse im Wald, Wagenschatten), `gain` am Himmel, zuletzt Fahransichten im Wald.
+- **Himmel suchen:** `node tools/sky-sun.mjs <bild.hdr> …` nennt Sonnenhöhe und Helligkeit (die 1k-Fassung genügt:
+  `https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/<id>_1k.hdr`, je rund 1,6 MB); `node tools/sky-look.mjs <bild.hdr>
+  <aus.ppm>` macht daraus ein Bild des Himmels bis 14° unter den Horizont (zeigt Wolkenart und wie hoch Bäume ragen).
+  Die Liste aller Panoramen mit Tageszeit, Wetter und Beschreibung: `https://api.polyhaven.com/assets?t=hdris`.
+  Vorschaubilder: `https://cdn.polyhaven.com/asset_img/thumbs/<id>.png?width=640&height=320&format=webp` (ganzes Panorama
+  und vier Kugeln; deren Schatten verraten die Sonnenhöhe). Abrufen mit `curl -A curl/8`, Heruntergeladenes in einen
+  eigenen Ordner ausserhalb des Projekts, mit `python3 -I` lesen.
 - **Geschwindigkeit:** `bench2.mjs` (viele kurze Fenster: bestes, mittleres, schlechtestes; `WINDOWS=`, `MS=`), `ab.mjs` (zwei
   Adressen im Wechsel). Dein sichtbares Edge-Fenster rendert mit und drückt die Werte.
 - **Fehler suchen:** `loadloop.mjs <mal> <adresse…>` lädt wiederholt und meldet jede Fehlerzeile.
