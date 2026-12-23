@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 12:18 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:25 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -14,7 +14,8 @@ Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Pr
   **GitHub-Seite**, auf der das Spiel läuft: https://ortic.github.io/coronet/ (siehe „Git und GitHub Pages").
 - Neu am Ende der Runde: ein fünfter Himmel **„Afternoon"** mit tiefer Sonne (28°), im Menü wählbar. „Fair" bleibt Vorgabe.
 - **Der nächste grosse Schritt steht fest** (Schwäche 1): ein Himmel mit tiefer Sonne **und** Wolken aus einem gewöhnlichen
-  Panorama, aus dem Bäume und Boden herausgerechnet werden. Drei Kandidaten sind vermessen, einer mit der Sonne auf 30,1°.
+  Panorama, aus dem Bäume und Boden herausgerechnet werden. Drei Kandidaten sind vermessen, und das Herausrechnen ist als
+  Option im Himmelswerkzeug angelegt und erprobt (noch nicht ausgereift; kein neuer Himmel im Spiel).
 - **Offen ist eine Frage an dich** (siehe „Offene Frage"): ob Zielbild und Autofoto auch ins öffentliche Repository sollen.
 - Alle Prüfungen am **Endstand um 12:00 Uhr wiederholt und bestanden** (siehe „Tests und Sollwerte"): Fahrtests mit den
   Sollwerten, 20 Ladevorgänge über alle Stufen und Himmel ohne Fehler, keine Zeile in der Konsole, auch nicht beim ersten Laden.
@@ -153,7 +154,8 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - Commits: englische Nachricht; committen und pushen nur, wenn du es verlangst (am 23.12. verlangt).
 - Commits vom 23.12.: `d0912ed` (erster Stand), `10cfee7` (`.nojekyll` für die Seite), `9fb93ad` (Himmel „Afternoon"),
   `6856a19` (Verdeckungs-Shader ohne Warnung, `FRESH=1` in `edge.sh`), `9c38193` (Glühen hängt an der Belichtung), danach
-  noch dieses Dokument (`54eb757`) und zuletzt die zwei kleinen Himmelswerkzeuge in `tools/`. Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
+  noch dieses Dokument (`54eb757`), zwei kleine Himmelswerkzeuge in `tools/` (`71793fb`, `98dbbd3`) und zuletzt die Option
+  im Himmelswerkzeug, Bäume und Boden herauszurechnen. Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
   Repository und Seite denselben Stand zeigen wie das Artefakt. In einer neuen Runde gilt wieder: erst auf Verlangen.
 
 ### Edge ohne Ton
@@ -232,16 +234,29 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
    Quellwolken: alle sind durchgesehen (siehe „Entschieden"). **Nächster Schritt: ein gewöhnliches Panorama nehmen und
    Bäume und Boden herausrechnen.** Drei Kandidaten sind gefunden und vermessen (Sonnenhöhe mit `tools/sky-sun.mjs` aus
    der 1k-Fassung; Schattenlänge = Höhe × Faktor; das Zielbild hat rund 1,7, „Fair" 0,9, „Afternoon" 1,9):
-   - `yellow_field`: Sonne **30,1°** (Faktor 1,7, wie das Zielbild), grosse weiche Wolkenmassen mit Blau dazwischen, oben
-     ein dünner Schleier; die Sonne steht am Rand einer hellen Wolke. Bäume ragen ringsum bis etwa 18° über den Horizont.
-   - `dry_orchard_meadow`: Sonne 22,7° (Faktor 2,4), klares Blau mit einer schönen Gruppe weisser Quellwolken (40–55° hoch)
-     und weiteren rechts der Sonne. Obstbäume unter der Sonne bis etwa 15°, links bis etwa 28°.
-   - `belfast_farmhouse`: Sonne 21,6° (Faktor 2,5), tiefblauer Himmel mit wenigen kleinen Quellwolken. Ein grosser Baum
-     verdeckt einen rund 70° breiten Sektor bis 55° hinauf, sonst Bäume bis etwa 25°.
-   Dafür braucht `tools/build-sky.mjs` einen neuen Schritt: je Bildspalte von oben bis zum ersten Baum-Pixel gehen (dunkel
-   und grünlich gegen den Himmel), die Kante glätten und alles darunter mit der Himmelsfarbe an der Kante füllen, zum
-   Horizont hin heller. Unsere Welt deckt selbst nur die untersten paar Grad ab; der Streifen darüber bis zur Kante bliebe
-   also wolkenlos. Danach abstimmen wie „Afternoon" (Reihenfolge unter „Himmel abstimmen"). Aufwand: rund zwei Stunden.
+   - `yellow_field`: Sonne **30,0°** (Faktor 1,7, wie das Zielbild), grosse weiche Wolkenmassen mit Blau dazwischen. Aber
+     die Sonne steht am Rand einer Wolke und ist verschleiert: Sonnenlicht 2,45 gegen Himmelslicht 1,67 (Verhältnis 1,5;
+     „Fair" hat 2,9, „Veiled" 1,9): die Schatten würden weich und hell. Bäume ringsum bis etwa 23°.
+   - `dry_orchard_meadow`: Sonne 22,6° (Faktor 2,4), Blau mit einer schönen Gruppe weisser Quellwolken; heller, milchiger
+     Hof um die Sonne: 5,16 gegen 2,65 (Verhältnis 1,9). Obstbäume bis 33°, unter der Sonne bis etwa 17°.
+   - `belfast_farmhouse`: Sonne 21,6° (Faktor 2,5), tiefblau mit wenigen kleinen Quellwolken, **harte Sonne**: 10,0 gegen
+     0,74 (Verhältnis 13,6; „Afternoon" hat 23,5). Ein grosser Baum verdeckt einen rund 70° breiten Sektor bis 56° hinauf.
+   **Das Herausrechnen ist als Option angelegt** (`tools/lib/horizon.mjs`): `node tools/build-sky.mjs <bild.hdr> <name>
+   <wolkenschatten> <grad>`; der letzte Wert sagt, wie hoch Bäume und Häuser höchstens ragen. Ansehen, was der Schritt
+   aus einem Bild macht: `node tools/sky-look.mjs <bild.hdr> <aus.ppm> 1.6 <grad>`. Probebau, ohne `assets/` anzufassen:
+   `SKY_OUT=<ordner>` davor. Ohne den Wert baut das Werkzeug wie bisher (geprüft: „Afternoon" neu gebaut ergibt dieselben
+   Dateien). Der Schritt geht je Bildspalte von oben bis zum ersten Pixel, das kein Himmel ist (dunkler als jeder Himmel;
+   oder dunkler **und** weniger blau als der Himmel darüber; oder grün; oder braun und dunkler), glättet die Kante und füllt
+   darunter mit der Himmelsfarbe an der Kante, die zum Horizont hin in das Mittel der weiteren Umgebung übergeht. Erprobt
+   an den drei Kandidaten (1k) und als Probebau an `yellow_field` und `dry_orchard_meadow` (4k): die Bäume sind weg, der
+   Himmel läuft glatt zum Horizont. **Noch zu tun an dem Schritt:** (a) bei voller Auflösung bleiben einzelne Astspitzen
+   als dunkle Punkte stehen (nachputzen: was im Streifen über der Kante dunkler ist als seine Nachbarschaft, ersetzen);
+   (b) wo die Kante dicht unter der Sonne verläuft (`dry_orchard_meadow`), bekommt der Hof der Sonne eine Stufe (die
+   Füllfarbe ist dort gedeckelt); (c) Wolken, die von der Kante angeschnitten sind, hängen als weiche Schleier herab
+   (`belfast_farmhouse` links). Unsere Welt deckt selbst nur die untersten paar Grad ab; der Streifen darüber bis zur
+   Kante bleibt also wolkenlos. Danach einen Himmel abstimmen wie „Afternoon" (Reihenfolge unter „Himmel abstimmen").
+   Welchen: `belfast_farmhouse` für harte Schatten bei tiefer Sonne, `dry_orchard_meadow` für die schöneren Wolken;
+   `yellow_field` hat die Sonnenhöhe des Zielbilds, aber verschleiertes Licht. Aufwand: ein bis zwei Stunden.
    Zu tief stehen `dry_meadow` (17,4°), `oberer_kuhberg` (11,4°), `museumplein` (7,9°). Quellwolkenfelder mit hoher Sonne
    wie „Fair" haben `air_museum_playground`, `ludwikowice_farmland`, `quarry_03`, `derelict_airfield_01` (kein Gewinn).
    Der andere Weg, die Wolken von „Fair" in einen tieferen Himmel zu setzen, bleibt heikel: Wolken sind nach der

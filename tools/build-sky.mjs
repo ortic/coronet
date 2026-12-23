@@ -8,25 +8,37 @@
 // The sun's disc itself is taken out of the pictures: the game lights the scene with a lamp of the
 // same strength and draws the disc itself.
 //
-//   node tools/build-sky.mjs <picture.hdr> <name> [cloud shadow strength 0..1]
+//   node tools/build-sky.mjs <picture.hdr> <name> [cloud shadow strength 0..1] [ground up to: degrees]
+//
+// The picture is expected to be sky down to its horizon ("pure sky"). An ordinary panorama can be
+// used too: give as the last value how high trees, houses and ground reach into its sky at most, and
+// they are taken out first (tools/lib/horizon.mjs; look at the result with tools/sky-look.mjs before
+// building). For a trial that leaves assets/ alone, set SKY_OUT to another folder.
 //
 // The skies used are from polyhaven.com (CC0). Needs python3 with Pillow for writing the JPEGs.
 import { readHDR } from './lib/hdr.mjs';
+import { clearHorizon } from './lib/horizon.mjs';
 import { writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const [source, name, cloudShadow = '0.7'] = process.argv.slice(2);
+const [source, name, cloudShadow = '0.7', ground = '0'] = process.argv.slice(2);
 if (!source || !name) {
-  console.error('usage: node tools/build-sky.mjs <picture.hdr> <name> [cloud shadow strength]');
+  console.error('usage: node tools/build-sky.mjs <picture.hdr> <name> [cloud shadow strength] [ground up to: degrees]');
   process.exit(1);
 }
-const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'sky');
+const out = process.env.SKY_OUT || join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'sky');
 mkdirSync(out, { recursive: true });
 
 const { width: W, height: H, data } = readHDR(source);
 if (W !== 2 * H) throw new Error('The picture must be twice as wide as it is high');
+if (Number(ground) > 0) {
+  const edge = clearHorizon(data, W, H, Number(ground));
+  const highest = edge.reduce((a, b) => Math.max(a, b), 0);
+  const mean = edge.reduce((a, b) => a + b, 0) / W;
+  console.log(`trees and ground taken out below an edge that is ${mean.toFixed(1)}° high in the mean and ${highest.toFixed(1)}° at its highest`);
+}
 const HALF = H / 2;
 const lum = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 const deg = Math.PI / 180;
