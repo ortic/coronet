@@ -155,7 +155,7 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
 - Commits vom 23.12.: `d0912ed` (erster Stand), `10cfee7` (`.nojekyll` für die Seite), `9fb93ad` (Himmel „Afternoon"),
   `6856a19` (Verdeckungs-Shader ohne Warnung, `FRESH=1` in `edge.sh`), `9c38193` (Glühen hängt an der Belichtung), danach
   noch dieses Dokument (`54eb757`), zwei kleine Himmelswerkzeuge in `tools/` (`71793fb`, `98dbbd3`) und zuletzt die Option
-  im Himmelswerkzeug, Bäume und Boden herauszurechnen. Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
+  im Himmelswerkzeug, Bäume und Boden herauszurechnen (`72e5c18`, `79773bd`). Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
   Repository und Seite denselben Stand zeigen wie das Artefakt. In einer neuen Runde gilt wieder: erst auf Verlangen.
 
 ### Edge ohne Ton
@@ -257,6 +257,10 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
    Kante bleibt also wolkenlos. Danach einen Himmel abstimmen wie „Afternoon" (Reihenfolge unter „Himmel abstimmen").
    Welchen: `belfast_farmhouse` für harte Schatten bei tiefer Sonne, `dry_orchard_meadow` für die schöneren Wolken;
    `yellow_field` hat die Sonnenhöhe des Zielbilds, aber verschleiertes Licht. Aufwand: ein bis zwei Stunden.
+   **Vorher prüfen:** Mit „Afternoon" (28°) im Gegenlicht war der Schatten schon etwa doppelt so lang wie im Zielbild
+   (siehe „Entschieden"); die Kandidaten mit 22° werfen noch längere. Also zuerst mit `&sky=afternoon&sun=<azimut>` am
+   Titel ausmessen, welche Schattenlänge wirklich passt, und erst dann einen der Himmel abstimmen. Keiner der drei ist
+   ein sicherer Ersatz für „Fair"; sie wären zunächst weitere wählbare Himmel.
    Zu tief stehen `dry_meadow` (17,4°), `oberer_kuhberg` (11,4°), `museumplein` (7,9°). Quellwolkenfelder mit hoher Sonne
    wie „Fair" haben `air_museum_playground`, `ludwikowice_farmland`, `quarry_03`, `derelict_airfield_01` (kein Gewinn).
    Der andere Weg, die Wolken von „Fair" in einen tieferen Himmel zu setzen, bleibt heikel: Wolken sind nach der
