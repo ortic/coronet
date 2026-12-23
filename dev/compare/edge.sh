@@ -1,7 +1,8 @@
 #!/bin/bash
 # Starts Windows Edge from WSL without a window, with a profile folder of its own in the Windows temp folder
 # (the Edge you use is not touched) and a remote-control port on this machine only. shot.mjs then takes its
-# pictures there: Edge draws on the real graphics card, in seconds instead of minutes.
+# pictures there: Edge draws on the real graphics card, in seconds instead of minutes. It is started muted:
+# the game's engine would otherwise be heard from a browser that nobody sees.
 # Needs WSL's mirrored networking (localhost shared both ways).
 #   edge.sh          start it if it is not already running (leave it running in the background)
 #   edge.sh stop     close it again
@@ -33,4 +34,4 @@ TEMP_WIN=$(cd /mnt/c && cmd.exe /c "echo %TEMP%" 2>/dev/null | tr -d '\r')
 cd /mnt/c || exit 1
 exec "$EDGE" --headless=new --remote-debugging-port=$PORT --user-data-dir="$TEMP_WIN\\$PROFILE" \
   --no-first-run --no-default-browser-check --disable-extensions --disable-sync --disable-background-networking \
-  --disable-component-update --window-size=$SIZE --ignore-gpu-blocklist $EXTRA about:blank
+  --disable-component-update --mute-audio --window-size=$SIZE --ignore-gpu-blocklist $EXTRA about:blank

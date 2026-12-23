@@ -10,6 +10,7 @@ reduced and repacked versions made by the scripts in `tools/`.
 | in the game | Poly Haven asset |
 | --- | --- |
 | Fair | kloofendal_48d_partly_cloudy_puresky |
+| Afternoon | rustig_koppie_puresky |
 | Veiled | kloofendal_38d_partly_cloudy_puresky |
 | Clouded | kloppenheim_03_puresky |
 | Evening | table_mountain_1_puresky |

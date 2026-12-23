@@ -17,12 +17,22 @@ import { loadJson, loadTexture } from '../render/assets.js';
  * `clouds`: tint of the clouds as shown and how strongly they are lifted out of the blue (0: as photographed).
  * `more`: a fuller sky: the clouds of one or two other quarters of the same picture are laid into the blue low
  * over the land ([how far round a quarter lies in turns, how strongly, and the same of a second one]).
+ * `veil`: a thin veil of haze over the whole sky (0: none): the blue is lifted towards the white of the horizon,
+ * as in the humid air of a summer day, where the picture was taken in dry, clear air. Shown, mirrored and shed
+ * as light alike.
  * `fill`: the sky's light on the land against what the picture measured, per colour: sunlit clouds, haze and
  * the bright land itself throw more light into the shade, and a warmer one, than a blue sky cut off at
  * the horizon accounts for.
+ *
+ * Afternoon is a picture of very dry, clear air: its sun is four times as strong against its sky as the Fair
+ * one's, its blue far deeper. Hence the low exposure and the large `gain` and `fill`, which bring sky and shade
+ * back to what a summer afternoon here looks like, and the `veil`, without which the deep blue turns the
+ * car's yellow green wherever it stands in the shade. Its sun stands 28 degrees high and lights the car's
+ * flank in the opening picture, as in the photograph of the car that the model was built from.
  */
 export const SKIES = {
   fair: { label: 'Fair', azimuth: 247, softness: 0.022, exposure: 0.78, warmth: [1.14, 1.0, 0.72], haze: 0.00018, gain: 1.05, hazeTint: [1.0, 0.925, 0.72], clouds: [1.0, 1.0, 0.98, 1], more: [0.25, 1, 0.39, 1], fill: [1.5, 1.38, 1.3] },
+  afternoon: { label: 'Afternoon', azimuth: 97, softness: 0.02, exposure: 0.27, warmth: [1.14, 1.0, 0.70], haze: 0.00018, gain: 2.9, hazeTint: [1.0, 0.925, 0.72], clouds: [1.0, 1.0, 0.98, 1], veil: 0.4, fill: [7.5, 6.3, 5.0] },
   veiled: { label: 'Veiled', azimuth: 64, softness: 0.07, exposure: 0.88, haze: 0.0005, gain: 1.0 },
   clouded: { label: 'Clouded', azimuth: 60, softness: 0.1, exposure: 0.84, haze: 0.00036, gain: 1.0 },
   evening: { label: 'Evening', azimuth: 77, softness: 0.02, exposure: 0.98, haze: 0.00045, gain: 1.05, fill: [2.5, 2.4, 2.3] },
@@ -50,6 +60,7 @@ const FRAGMENT = `
   uniform vec3 uPeakLight; // light on a slope out there, sun and sky together
   uniform vec4 uClouds;    // how clouds are printed: their tint (rgb) and how strongly they are lifted (a)
   uniform vec4 uMore;      // clouds lent by other quarters of the picture: how far round one lies (turns), how strongly, the same of a second
+  uniform vec4 uVeil;      // thin haze over the whole sky: its white as measured at the horizon (rgb), how dense it is (a)
   ${ATMOSPHERE_GLSL}
 
   // Clouds as a print holds them: where the picture is cloud rather than blue it is lifted towards a warm
@@ -140,8 +151,13 @@ const FRAGMENT = `
     return pow( base, vec3( 2.2 ) ) * uSkyCode.x + pow( excess, vec3( 2.2 ) ) * uSkyCode.y;
   }
 
+  // thin haze lifts the sky towards its white wherever the sky is darker than that; it never dims it
+  vec3 veiled( vec3 c ) {
+    return mix( c, max( c, uVeil.rgb ), uVeil.a );
+  }
+
   vec3 lend( vec3 col, vec3 d, float turn, float strength ) {
-    vec3 other = skyPicture( d, turn ) * uSkyGain;
+    vec3 other = veiled( skyPicture( d, turn ) ) * uSkyGain;
     float here = dot( col, vec3( 0.2126, 0.7152, 0.0722 ) );
     float theirs = smoothstep( 0.0, 0.3 * here, dot( other, vec3( 0.2126, 0.7152, 0.0722 ) ) - here );
     float c = cos( turn * 6.2831853 ), s = sin( turn * 6.2831853 );
@@ -153,7 +169,7 @@ const FRAGMENT = `
 
   void main() {
     vec3 d = normalize( vDir );
-    vec3 col = skyPicture( d, 0.0 ) * uSkyGain;
+    vec3 col = veiled( skyPicture( d, 0.0 ) ) * uSkyGain;
     // (the light the sky sheds on the land is left as measured)
     if ( uBake < 0.5 || uBake > 1.5 ) {
       // A fuller sky: the clouds of one or two other quarters of the same picture are laid into the blue low
@@ -213,6 +229,7 @@ export class Sky {
       uPeakLight: { value: new THREE.Vector3(1, 1, 1) },
       uClouds: { value: new THREE.Vector4(1, 1, 1, 0) },
       uMore: { value: new THREE.Vector4(0, 0, 0, 0) },
+      uVeil: { value: new THREE.Vector4(0, 0, 0, 0) },
     };
     this.material = new THREE.ShaderMaterial({
       uniforms: this.uniforms,
@@ -250,6 +267,10 @@ export class Sky {
     u.uFill.value.set(fill[0], fill[1], fill[2]);
     const more = sky.more || [0, 0, 0, 0];
     u.uMore.value.set(more[0], more[1], more[2] || 0, more[3] || 0);
+    // the veil's white is the picture's own horizon, away from the sun's side, with half of its blue taken out
+    const side = meta.haze.side;
+    const pale = 0.2126 * side[0] + 0.7152 * side[1] + 0.0722 * side[2];
+    u.uVeil.value.set((side[0] + pale) / 2, (side[1] + pale) / 2, (side[2] + pale) / 2, sky.veil || 0);
     const clouds = sky.clouds || [1, 1, 1, 0];
     u.uClouds.value.set(clouds[0], clouds[1], clouds[2], clouds[3]);
     u.uSkyBase.value = sky.base;
