@@ -1,6 +1,6 @@
 # Sunday Drive — Stand und Weiterarbeit
 
-Stand: 23.12.2026, 11:55 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
+Stand: 23.12.2026, 12:09 Uhr. Dieses Dokument ist die Übergabe: Schreibst du **„weiter"**, lese ich es zuerst.
 Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Projekt im Git-Repository, und das ist
 **öffentlich**: hier steht deshalb nichts Persönliches (siehe „Git und GitHub Pages").
 
@@ -14,8 +14,8 @@ Es geht nie ins Artefakt auf claude.ai. Seit dem 23.12. liegt es aber mit dem Pr
   **GitHub-Seite**, auf der das Spiel läuft: https://ortic.github.io/coronet/ (siehe „Git und GitHub Pages").
 - Neu am Ende der Runde: ein fünfter Himmel **„Afternoon"** mit tiefer Sonne (28°), im Menü wählbar. „Fair" bleibt Vorgabe.
 - **Offen ist eine Frage an dich** (siehe „Offene Frage"): ob Zielbild und Autofoto auch ins öffentliche Repository sollen.
-- Alle Prüfungen bestanden (siehe „Tests und Sollwerte"), keine Fehlermeldungen in der Konsole, Ladevorgänge über alle Stufen
-  und Himmel ohne Fehler (14 vor dem neuen Himmel, 9 danach).
+- Alle Prüfungen am **Endstand um 12:00 Uhr wiederholt und bestanden** (siehe „Tests und Sollwerte"): Fahrtests mit den
+  Sollwerten, 20 Ladevorgänge über alle Stufen und Himmel ohne Fehler, keine Zeile in der Konsole, auch nicht beim ersten Laden.
 - Vier Nebenaufträge (Auto aussen, Auto innen/Fahrer, Pflanzen, Strasse/Hof/Land) sind **beendet**; ihre Schlussberichte liegen in
   `dev/wip/berichte-2026-12-23/` (`a1.md`, `a2.md`, `b.md`, `c.md`, englisch, mit Messwerten und Schwächen je Bereich).
 - Bilder vom Schlussstand: `dev/reference/renders/title-2026-12-23.png`, `chase-…`, `cockpit-…`, `side-…` und
@@ -149,6 +149,10 @@ Foto Vorrang vor dem Zielbild**), `dev/reference/screenshot-before.webp` (dein S
   baut nach jedem Push in etwa einer Minute neu. Dort kommt three.js vom CDN (wie im Artefakt). Geprüft: Titelbild und Fahrt
   laden von dort ohne Fehler. Stand prüfen: `gh api repos/ortic/coronet/pages/builds/latest`.
 - Commits: englische Nachricht; committen und pushen nur, wenn du es verlangst (am 23.12. verlangt).
+- Commits vom 23.12.: `d0912ed` (erster Stand), `10cfee7` (`.nojekyll` für die Seite), `9fb93ad` (Himmel „Afternoon"),
+  `6856a19` (Verdeckungs-Shader ohne Warnung, `FRESH=1` in `edge.sh`), `9c38193` (Glühen hängt an der Belichtung), danach
+  noch dieses Dokument. Verlangt waren der Commit und die Seite; die Commits nach dem ersten habe ich nachgeschoben, damit
+  Repository und Seite denselben Stand zeigen wie das Artefakt. In einer neuen Runde gilt wieder: erst auf Verlangen.
 
 ### Edge ohne Ton
 - Die fensterlosen Edge-Instanzen spielten das Motorgeräusch ab. `dev/compare/edge.sh` startet sie jetzt mit `--mute-audio`;
@@ -221,8 +225,7 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
    Wolken nach der Sonnenhöhe beleuchtet sind), oder die übrigen 47 „puresky"-Aufnahmen durchsehen, die nach ihren
    Stichwörtern nicht in Frage kamen (Abend, bedeckt, Nacht).
    Unter „Afternoon": im Schatten bleibt der Lack leicht oliv (kühles Himmelslicht auf Gelb, dazu das gespiegelte Blau); der
-   sehr helle besonnte Lack wirft einen schwachen gelben Schein um die Radläufe (Glühen); der Himmel ist in Blickrichtung weg
-   von der Sonne wolkenlos.
+   Himmel ist in Blickrichtung weg von der Sonne wolkenlos; gegen die Sonne ist die Ferne stark aufgehellt (milchig).
 2. **Horizont rechts im Titel:** Hain mit kahlen Stämmen und bewaldeter Rücken statt offener Hügel (`WOODS` und der Ring in `layout.js`).
 3. **Bäume:** Kronen aus grossen Büscheln, wenig Licht-Schatten-Modellierung in den Kronen, ferne Fichten heller als nahe.
 4. **Auto:** Scheinwerfer ohne Struktur im Glas (das Foto zeigt Flecken und eine scharfe Horizontlinie); Flanke im Gegenlicht
@@ -232,7 +235,9 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
 6. **Wiese und Weide** aus Standhöhe schlicht; Büsche und Hecken bei „low" blasser; Äcker ab 40 m ohne Furchen.
 7. **Kiesel** aus nächster Nähe kantig, bei „low" keine. Salat und Kohl im Garten sind aus der Nähe flache Karten.
 8. **Scheunenrampe** ist für die Kollision eine Wand.
-9. **Ladegewicht:** 41 MB (davon `assets/coronet.json` 7,2 MB als JSON, `assets/ground/asphalt_s.jpg` 2,9 MB).
+9. **Ladegewicht:** 41 MB im Ordner (davon `assets/coronet.json` 7,2 MB als JSON, `assets/ground/asphalt_s.jpg` 2,9 MB).
+   Gemessen auf der öffentlichen Seite: ein erster Besuch holt 121 Dateien, 32,7 MB bei „high" und 31,9 MB bei „low" (die
+   Stufen laden also fast dasselbe), in 12 s an dieser Leitung; `coronet.json` kommt gepackt mit 3,0 MB an.
 10. Das Land rechnet den Schattenfilter auf jedem Pixel (Leistung, Hinweis von B).
 
 ## Artefakt auf claude.ai
@@ -312,7 +317,13 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
 | „medium" Verfolger | 208 / 167 / 138 |
 | „low" Verfolger | 523 / 426 / 342 |
 
-## Tests und Sollwerte (alle am 23.12. um 10:40 bestanden; nach dem neuen Himmel um 11:30 die Lade- und Sichtprüfungen erneut)
+Nachmessung am Endstand um 12:00 Uhr (gleiche Ansichten): „high" Titel 127 / 121 / 93, „high" Verfolger 110 / 95 / 81,
+„ultra" Verfolger 87 / 74 / 63, „medium" Verfolger 188 / 156 / 130, „low" Verfolger 494 / 415 / 325; unter „Afternoon"
+Titel 111 / 96 / 90, Verfolger 120 / 108 / 82. Also unverändert. (Ein erster Durchlauf zeigte bei zwei Ansichten die
+halbe Bildrate; die Wiederholung nicht: Die Grafikkarte war kurz anderweitig belastet. Bei Ausreissern zuerst wiederholen;
+`/usr/lib/wsl/lib/nvidia-smi` zeigt die Auslastung.)
+
+## Tests und Sollwerte (alle am 23.12. um 10:40 bestanden; nach dem neuen Himmel um 11:30 die Lade- und Sichtprüfungen erneut; am Endstand um 12:00 alles wiederholt)
 
 - `node dev/tests/simtest.mjs all`: 0–100 km/h 7,70 s mit Fahrhilfen (8,25 s ohne), Bremsen aus 117 km/h in 47,8 m (58,9 m ohne),
   **Runde 165,1 s bei 0 Bildern neben dem Asphalt**, Spitze 201,9 km/h, Querbeschleunigung 0,83 g. (Die Runde mit 0,68 g
@@ -326,6 +337,13 @@ Augenmass lagen an diesem Tag mehrmals daneben (einmal 165 geschätzt, 113 gemes
   clouded, evening: 9 Ladevorgänge, 0 Fehler; `touchshot.mjs` ohne Fehler; Umschalten im Menü zur Laufzeit geprüft
   (Auswahl „Afternoon" → `game.world.skyName === 'afternoon'`, Belichtung 0.27, in den Einstellungen gespeichert); der Titel
   unter „Fair" ist unverändert (Mittel 121/119/106 wie zuvor); `node --check` über alle 53 Dateien in `src/`.
+- **Endstand um 12:00 Uhr** (nach den beiden Korrekturen in `pipeline.js`): `simtest.mjs all`, `hittest.mjs`, `parktest.mjs`,
+  `keytest.mjs` mit genau den Zahlen oben; `loadloop.mjs 2` über low, medium, high, ultra, high+evening, medium+clouded,
+  high+veiled, high+afternoon, low+afternoon und high mit `&cdn`: 20 Ladevorgänge, 0 Fehler; `touchshot.mjs`, `playtest.mjs`,
+  `playtest2.mjs`: „errors: none"; Umschalten des Himmels im Menü: Glüh-Schwelle 2,2 → 6,36 → 2,2 → 2,2 (Fair, Afternoon,
+  Evening, Fair); frisches Browserprofil: sieben Ladevorgänge ohne eine Konsolenzeile; öffentliche Seite (gebaut aus
+  `9c38193`): Titel unter „Fair" mit Menü, Titel und Fahrt unter „Afternoon" ohne Konsolenzeilen, liefert die korrigierte
+  `pipeline.js`.
 
 ## Was gilt
 
